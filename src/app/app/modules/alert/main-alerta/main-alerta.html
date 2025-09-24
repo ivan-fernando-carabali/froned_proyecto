@@ -1,0 +1,59 @@
+<div class="container mx-auto p-6 bg-gray-100 rounded-xl shadow-lg mt-10">
+  <!-- Título -->
+  <div class="flex flex-col md:flex-row justify-between items-center mb-6">
+    <h2 class="text-3xl font-bold text-gray-800">Alertas Resueltas</h2>
+  </div>
+
+  <!-- Tabla de Alertas -->
+  <div class="bg-white rounded-xl shadow overflow-hidden">
+    <table class="min-w-full leading-normal">
+      <thead>
+        <tr class="bg-gray-200 text-gray-600 uppercase text-sm leading-normal">
+          <th class="py-3 px-6 text-left">ID</th>
+          <th class="py-3 px-6 text-left">Tipo</th>
+          <th class="py-3 px-6 text-left">Mensaje</th>
+          <th class="py-3 px-6 text-center">Estado</th>
+          <th class="py-3 px-6 text-center">Fecha</th>
+          <th class="py-3 px-6 text-center">Acciones</th>
+        </tr>
+      </thead>
+      <tbody class="text-gray-600 text-sm font-light">
+        <!-- Fila de carga (loading) -->
+        <tr *ngIf="cargando" class="border-b border-gray-200 hover:bg-gray-100">
+          <td colspan="6" class="py-3 px-6 text-center">Cargando alertas resueltas...</td>
+        </tr>
+        <tr *ngIf="!cargando && alertas.length === 0" class="border-b border-gray-200 hover:bg-gray-100">
+          <td colspan="6" class="py-3 px-6 text-center">No hay alertas resueltas en este momento.</td>
+        </tr>
+
+        <!-- Filas de alertas dinámicas -->
+        <tr *ngFor="let alerta of alertas" class="border-b border-gray-200 hover:bg-gray-100">
+          <td class="py-3 px-6 text-left whitespace-nowrap">{{ alerta.id }}</td>
+          <td class="py-3 px-6 text-left">
+            <span class="font-medium">{{ alerta.alert_type }}</span>
+          </td>
+          <td class="py-3 px-6 text-left">
+            <p class="text-gray-900 whitespace-no-wrap max-w-xs truncate">{{ alerta.message }}</p>
+          </td>
+          <td class="py-3 px-6 text-center">
+            <span class="relative inline-block px-3 py-1 font-semibold text-green-900 leading-tight">
+              <span aria-hidden="true" class="absolute inset-0 bg-green-200 opacity-50 rounded-full"></span>
+              <span class="relative">{{ alerta.status }}</span>
+            </span>
+          </td>
+          <td class="py-3 px-6 text-center">{{ alerta.date | date: 'medium' }}</td>
+          <td class="py-3 px-6 text-center">
+            <div class="flex item-center justify-center space-x-2">
+              <button
+                (click)="eliminar(alerta.id)"
+                class="bg-red-500 hover:bg-red-700 text-white font-bold py-1 px-3 rounded-full text-xs transition-colors duration-200"
+                title="Eliminar alerta">
+                Eliminar
+              </button>
+            </div>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>

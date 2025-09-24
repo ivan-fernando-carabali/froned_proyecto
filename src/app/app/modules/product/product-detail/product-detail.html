@@ -1,0 +1,31 @@
+<div class="product-detail-container">
+  <div *ngIf="isLoading" class="loading-message">
+    Cargando detalles del producto...
+  </div>
+
+  <div *ngIf="errorMessage" class="error-message">
+    {{ errorMessage }}
+  </div>
+
+  <div *ngIf="!isLoading && product" class="product-card-detail">
+    <div class="product-image-container">
+      <img src="https://via.placeholder.com/200" alt="Imagen del producto" class="product-image">
+    </div>
+
+    <div class="product-info">
+      <h1>{{ product.name }}</h1>
+      <p><strong>ID:</strong> {{ product.id }}</p>
+      <p><strong>Lote:</strong> {{ product.lote }}</p>
+      <p><strong>Unidad de Medida:</strong> {{ product.unit_measure }}</p>
+      <p><strong>Fecha de Vencimiento:</strong> {{ product.expiration_date | date }}</p>
+      <p><strong>ID de Categoría:</strong> {{ product.category_id }}</p>
+      <p><strong>Creado el:</strong> {{ product.created_at | date:'medium' }}</p>
+      <p><strong>Última actualización:</strong> {{ product.updated_at | date:'medium' }}</p>
+
+      <div class="actions">
+        <button [routerLink]="['/products/edit', product.id]" class="btn-update">Actualizar</button>
+        <button [routerLink]="['/products']" class="btn-back">Volver a la lista</button>
+      </div>
+    </div>
+  </div>
+</div>

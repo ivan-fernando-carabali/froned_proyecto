@@ -1,0 +1,46 @@
+<div class="container">
+  <div class="header">
+    <h2 class="title">Alertas Resueltas</h2>
+  </div>
+
+  <div class="alert-table-container">
+    <table class="alert-table">
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Tipo</th>
+          <th>Mensaje</th>
+          <th>Estado</th>
+          <th>Fecha</th>
+          <th>Acciones</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngIf="cargando">
+          <td colspan="6" class="message-cell">Cargando alertas resueltas...</td>
+        </tr>
+        <tr *ngIf="!cargando && alertas.length === 0">
+          <td colspan="6" class="message-cell">No hay alertas resueltas en este momento.</td>
+        </tr>
+        <tr *ngFor="let alerta of alertas" class="table-row-hover">
+          <td>{{ alerta.id }}</td>
+          <td>{{ alerta.alert_type }}</td>
+          <td>
+            <p class="truncate">{{ alerta.message }}</p>
+          </td>
+          <td>
+            <span class="status-pill status-resolved">{{ alerta.status }}</span>
+          </td>
+          <td>{{ alerta.date | date: 'medium' }}</td>
+          <td>
+            <div class="action-buttons">
+              <button (click)="eliminar(alerta.id)" class="action-button delete-button">
+                Eliminar
+              </button>
+            </div>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>

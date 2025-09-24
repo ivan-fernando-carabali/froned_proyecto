@@ -1,0 +1,29 @@
+<div class="product-list-container">
+  <div class="header">
+    <button [routerLink]="['/add-product']" class="create-button">Crear nuevo producto</button>
+    <div class="search-container">
+      <input
+        type="text"
+        (input)="onSearchChange($event)"
+        placeholder="Buscar producto"
+        class="search-input">
+      <button class="search-button">🔍</button>
+    </div>
+  </div>
+
+  <div *ngIf="isLoading" class="loading-message">Cargando productos...</div>
+  <div *ngIf="errorMessage" class="error-message">{{ errorMessage }}</div>
+
+  <ng-container *ngIf="!isLoading && !errorMessage">
+    <div class="product-cards-grid">
+      <app-product-card
+        *ngFor="let product of products"
+        [product]="product"
+        (deleteProduct)="onDelete($event)">
+      </app-product-card>
+    </div>
+    <div *ngIf="products.length === 0" class="no-products-message">
+      No se encontraron productos que coincidan con la búsqueda.
+    </div>
+  </ng-container>
+</div>

@@ -1,0 +1,54 @@
+<div class="form-container">
+  <div *ngIf="isLoading" class="loading-message">
+    Cargando datos del producto...
+  </div>
+
+  <div *ngIf="!isLoading" class="form-content">
+    <h2>{{ isEditMode ? 'Actualizar Producto' : 'Crear Nuevo Producto' }}</h2>
+    <form [formGroup]="productForm" (ngSubmit)="onSubmit()">
+      <div class="form-group">
+        <label for="name">Nombre:</label>
+        <input id="name" type="text" formControlName="name">
+        <div *ngIf="productForm.get('name')?.invalid && productForm.get('name')?.touched" class="error-message">
+          El nombre es requerido.
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="lote">Lote:</label>
+        <input id="lote" type="text" formControlName="lote">
+        <div *ngIf="productForm.get('lote')?.invalid && productForm.get('lote')?.touched" class="error-message">
+          El lote es requerido.
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="unit_measure">Unidad de Medida:</label>
+        <input id="unit_measure" type="text" formControlName="unit_measure">
+        <div *ngIf="productForm.get('unit_measure')?.invalid && productForm.get('unit_measure')?.touched" class="error-message">
+          La unidad de medida es requerida.
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="expiration_date">Fecha de Vencimiento:</label>
+        <input id="expiration_date" type="date" formControlName="expiration_date">
+      </div>
+
+      <div class="form-group">
+        <label for="category_id">ID de Categoría:</label>
+        <input id="category_id" type="number" formControlName="category_id">
+        <div *ngIf="productForm.get('category_id')?.invalid && productForm.get('category_id')?.touched" class="error-message">
+          El ID de categoría es requerido.
+        </div>
+      </div>
+
+      <div class="button-group">
+        <button type="submit" [disabled]="productForm.invalid">
+          {{ isEditMode ? 'Actualizar' : 'Guardar' }}
+        </button>
+        <button type="button" (click)="router.navigate(['/products'])">Cancelar</button>
+      </div>
+    </form>
+  </div>
+</div>

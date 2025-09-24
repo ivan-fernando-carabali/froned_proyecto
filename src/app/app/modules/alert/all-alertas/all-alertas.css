@@ -1,0 +1,113 @@
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  background-color: #f7fafc;
+  padding: 2.5rem;
+}
+.container {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 1.5rem;
+  background-color: #f7fafc;
+  border-radius: 0.75rem;
+  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+  margin-top: 2.5rem;
+}
+.header {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1.5rem;
+}
+.header h2 {
+  font-size: 1.875rem;
+  font-weight: 700;
+  color: #2d3748;
+}
+.table-container {
+  background-color: white;
+  border-radius: 0.75rem;
+  box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.1), 0 1px 2px 0 rgba(0, 0, 0, 0.06);
+  overflow: hidden;
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  line-height: 1.5;
+}
+thead tr {
+  background-color: #edf2f7;
+  color: #4a5568;
+  text-transform: uppercase;
+  font-size: 0.875rem;
+  line-height: 1.25;
+}
+th {
+  padding: 0.75rem 1.5rem;
+  text-align: left;
+}
+tbody tr {
+  color: #4a5568;
+  font-size: 0.875rem;
+  font-weight: 300;
+  border-bottom: 1px solid #e2e8f0;
+}
+tbody tr:hover {
+  background-color: #f7fafc;
+}
+td {
+  padding: 0.75rem 1.5rem;
+  text-align: left;
+  white-space: nowrap;
+}
+td.text-center {
+  text-align: center;
+}
+.status-badge {
+  position: relative;
+  display: inline-block;
+  padding: 0.25rem 0.75rem;
+  font-weight: 600;
+  line-height: 1.25;
+  border-radius: 9999px;
+}
+.active-badge {
+  color: #c53030;
+  background-color: #fed7d7;
+}
+.resolved-badge {
+  color: #276749;
+  background-color: #c6f6d5;
+}
+.actions {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 0.5rem;
+}
+.btn {
+  color: white;
+  font-weight: 700;
+  padding: 0.25rem 0.75rem;
+  border-radius: 9999px;
+  font-size: 0.75rem;
+  transition: background-color 0.2s;
+  border: none;
+  cursor: pointer;
+}
+.btn.btn-resolve {
+  background-color: #48bb78;
+}
+.btn.btn-resolve:hover {
+  background-color: #2f855a;
+}
+.btn.btn-delete {
+  background-color: #f56565;
+}
+.btn.btn-delete:hover {
+  background-color: #e53e3e;
+}
+.no-alerts {
+  text-align: center;
+  padding: 1rem;
+}

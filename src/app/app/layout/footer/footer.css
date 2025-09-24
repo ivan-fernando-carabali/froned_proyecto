@@ -1,0 +1,9 @@
+.footer {
+  height: 40px;
+  background: #1e293b;
+  color: white;
+  text-align: center;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
